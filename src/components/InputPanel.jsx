@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { FileText, Briefcase, Wand2, Upload, Sparkles, Trash2 } from 'lucide-react'
 import Spinner from './Spinner.jsx'
+import ResumeUpload from './ResumeUpload.jsx'
 
 /**
  * Glass card containing the two primary inputs (resume + job description),
@@ -76,7 +77,9 @@ export default function InputPanel({
           onChange={onResumeChange}
           placeholder="Paste your resume text here..."
           disabled={loading}
-        />
+        >
+          <ResumeUpload onText={onResumeChange} disabled={loading} />
+        </InputField>
         <InputField
           icon={Briefcase}
           label="Job Description"
@@ -124,6 +127,7 @@ function InputField({
   onChange,
   placeholder,
   disabled,
+  children,
 }) {
   return (
     <label className="group flex flex-col">
@@ -145,6 +149,8 @@ function InputField({
           className="glass-input w-full resize-y rounded-2xl p-4 text-sm leading-relaxed placeholder:text-ink-faint focus:outline-none disabled:opacity-70"
         />
       </div>
+
+      {children}
 
       <span className="mt-1.5 text-[11px] text-ink-faint">{hint}</span>
     </label>
