@@ -17,10 +17,10 @@ export default function ToastStack({ toasts = [], onDismiss }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -16, scale: 0.95 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="glass-highlight pointer-events-auto flex w-full max-w-md items-start gap-3 rounded-2xl border border-red-300/50 bg-red-500/30 px-4 py-3 backdrop-blur-xl"
+            className="glass-highlight pointer-events-auto flex w-full max-w-md items-start gap-3 rounded-2xl border border-red-400/60 bg-red-600/90 px-4 py-3 backdrop-blur-xl shadow-lg"
             role="alert"
           >
-            <AlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-red-100" />
+            <AlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-white" />
             <p className="flex-1 text-sm font-medium text-white">{toast.message}</p>
             <button
               type="button"

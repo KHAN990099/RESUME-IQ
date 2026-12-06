@@ -38,14 +38,14 @@ export default function CoverLetterTab({ coverLetter, loading, onGenerate }) {
     >
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/30 bg-gradient-to-br from-orange-400/25 to-orange-500/10">
-            <Mail className="h-4 w-4 text-white" />
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/50 bg-gradient-to-br from-orange-400/40 to-orange-500/20">
+            <Mail className="h-4 w-4 text-orange-800" />
           </span>
           <div>
-            <h3 className="text-sm font-semibold text-white sm:text-base">
+            <h3 className="text-sm font-semibold text-ink sm:text-base">
               Cover Letter
             </h3>
-            <p className="text-xs text-orange-900">
+            <p className="text-xs text-ink-soft">
               Tailored to the job description you provided.
             </p>
           </div>
@@ -96,14 +96,14 @@ export default function CoverLetterTab({ coverLetter, loading, onGenerate }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.4 }}
-          className="glass-input max-h-[26rem] overflow-y-auto whitespace-pre-wrap rounded-2xl border-orange-900/15 bg-white/35 p-4 text-sm leading-relaxed text-orange-950"
+          className="glass-input max-h-[26rem] overflow-y-auto whitespace-pre-wrap rounded-2xl p-4 text-sm leading-relaxed text-ink"
         >
           {coverLetter}
         </motion.div>
       ) : (
-        <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-white/30 bg-white/5 px-6 py-12 text-center">
+        <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-ink/20 bg-white/40 px-6 py-12 text-center">
           <Sparkles className="h-7 w-7 text-brand" />
-          <p className="text-sm text-orange-900">
+          <p className="text-sm text-ink-soft">
             No cover letter yet. Generate one from your resume and job
             description.
           </p>
@@ -115,9 +115,9 @@ export default function CoverLetterTab({ coverLetter, loading, onGenerate }) {
 
 function LoadingBlock({ label }) {
   return (
-    <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-white/30 bg-white/5 px-6 py-12 text-center">
+    <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-ink/20 bg-white/40 px-6 py-12 text-center">
       <Spinner className="h-7 w-7" />
-      <p className="text-sm text-orange-900">{label}</p>
+      <p className="text-sm text-ink-soft">{label}</p>
     </div>
   )
 }

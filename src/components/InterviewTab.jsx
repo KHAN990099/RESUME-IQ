@@ -7,19 +7,22 @@ const GROUPS = [
     key: 'technical',
     title: 'Technical Questions',
     icon: Cpu,
-    tone: 'from-purple-400/25 to-purple-500/10',
+    ring: 'from-purple-400/40 to-purple-500/20',
+    iconClass: 'text-purple-800',
   },
   {
     key: 'behavioral',
     title: 'Behavioral Questions',
     icon: Users,
-    tone: 'from-emerald-400/25 to-emerald-500/10',
+    ring: 'from-emerald-400/40 to-emerald-500/20',
+    iconClass: 'text-emerald-800',
   },
   {
     key: 'gap',
     title: 'Gap-Probing Questions',
     icon: Target,
-    tone: 'from-red-400/25 to-red-500/10',
+    ring: 'from-red-400/40 to-red-500/20',
+    iconClass: 'text-red-800',
   },
 ]
 
@@ -40,14 +43,14 @@ export default function InterviewTab({ questions, loading, onGenerate }) {
     >
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/30 bg-gradient-to-br from-orange-400/25 to-orange-500/10">
-            <MessageSquareQuote className="h-4 w-4 text-white" />
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/50 bg-gradient-to-br from-orange-400/40 to-orange-500/20">
+            <MessageSquareQuote className="h-4 w-4 text-orange-800" />
           </span>
           <div>
-            <h3 className="text-sm font-semibold text-white sm:text-base">
+            <h3 className="text-sm font-semibold text-ink sm:text-base">
               Interview Questions
             </h3>
-            <p className="text-xs text-orange-900">
+            <p className="text-xs text-ink-soft">
               Practise the questions most likely to come up.
             </p>
           </div>
@@ -71,9 +74,9 @@ export default function InterviewTab({ questions, loading, onGenerate }) {
       </div>
 
       {loading && !hasAny ? (
-        <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-white/30 bg-white/5 px-6 py-12 text-center">
+        <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-ink/20 bg-white/40 px-6 py-12 text-center">
           <Spinner className="h-7 w-7" />
-          <p className="text-sm text-orange-900">Preparing your questions...</p>
+          <p className="text-sm text-ink-soft">Preparing your questions...</p>
         </div>
       ) : hasAny ? (
         <div className="space-y-4">
@@ -91,12 +94,12 @@ export default function InterviewTab({ questions, loading, onGenerate }) {
               >
                 <div className="mb-3 flex items-center gap-2.5">
                   <span
-                    className={`flex h-8 w-8 items-center justify-center rounded-lg border border-white/30 bg-gradient-to-br ${group.tone}`}
+                    className={`flex h-8 w-8 items-center justify-center rounded-lg border border-white/50 bg-gradient-to-br ${group.ring}`}
                   >
-                    <group.icon className="h-4 w-4 text-white" />
+                    <group.icon className={`h-4 w-4 ${group.iconClass}`} />
                   </span>
-                  <h4 className="text-sm font-semibold text-orange-950">{group.title}</h4>
-                  <span className="ml-auto text-[11px] text-orange-900">
+                  <h4 className="text-sm font-semibold text-ink">{group.title}</h4>
+                  <span className="ml-auto text-[11px] text-ink-soft">
                     {list.length} Qs
                   </span>
                 </div>
@@ -108,7 +111,7 @@ export default function InterviewTab({ questions, loading, onGenerate }) {
                       initial={{ opacity: 0, x: -10 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.3, delay: index * 0.04 }}
-                      className="flex items-start gap-3 text-sm leading-relaxed text-orange-950"
+                      className="flex items-start gap-3 text-sm leading-relaxed text-ink"
                     >
                       <span className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-brand/80 text-[11px] font-bold text-white">
                         {index + 1}
@@ -122,9 +125,9 @@ export default function InterviewTab({ questions, loading, onGenerate }) {
           })}
         </div>
       ) : (
-        <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-white/30 bg-white/5 px-6 py-12 text-center">
+        <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-ink/20 bg-white/40 px-6 py-12 text-center">
           <MessageSquareQuote className="h-7 w-7 text-brand" />
-          <p className="text-sm text-orange-900">
+          <p className="text-sm text-ink-soft">
             No questions yet. Generate a tailored set based on your resume and
             the role.
           </p>

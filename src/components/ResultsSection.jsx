@@ -48,7 +48,7 @@ export default function ResultsSection({
               aria-selected={isActive}
               onClick={() => onTabChange(tab.id)}
               className={`relative flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-4 py-2.5 text-xs font-semibold transition-colors duration-300 sm:text-sm ${
-                isActive ? 'text-white' : 'text-white/70 hover:text-white'
+                isActive ? 'text-white' : 'text-ink-soft hover:text-ink'
               }`}
             >
               {isActive && (

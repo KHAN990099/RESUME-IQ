@@ -34,10 +34,10 @@ export default function InputPanel({
             <Upload className="h-4 w-4 text-brand" />
           </span>
           <div>
-            <h2 className="text-base font-semibold text-white sm:text-lg">
+            <h2 className="text-base font-semibold text-ink sm:text-lg">
               Your Documents
             </h2>
-            <p className="text-xs text-white/70">
+            <p className="text-xs text-ink-soft">
               Paste your resume and the target job description.
             </p>
           </div>
@@ -90,7 +90,7 @@ export default function InputPanel({
 
       {/* Primary action */}
       <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="order-2 text-center text-xs text-white/70 sm:order-1 sm:text-left">
+        <p className="order-2 text-center text-xs text-ink-soft sm:order-1 sm:text-left">
           {canAnalyze
             ? 'Both documents ready — run the analysis when you are.'
             : 'Fill in both fields to enable the analysis.'}
@@ -127,10 +127,10 @@ function InputField({
 }) {
   return (
     <label className="group flex flex-col">
-      <span className="mb-2 flex items-center gap-2 text-sm font-semibold text-white">
+      <span className="mb-2 flex items-center gap-2 text-sm font-semibold text-ink">
         <Icon className="h-4 w-4 text-brand" />
         {label}
-        <span className="ml-auto text-[11px] font-normal text-white/60">
+        <span className="ml-auto text-[11px] font-normal text-ink-faint">
           {value.length.toLocaleString()} chars
         </span>
       </span>
@@ -142,11 +142,11 @@ function InputField({
           placeholder={placeholder}
           disabled={disabled}
           rows={9}
-          className="glass-input w-full resize-y rounded-2xl p-4 text-sm leading-relaxed placeholder:text-white/55 focus:outline-none disabled:opacity-70"
+          className="glass-input w-full resize-y rounded-2xl p-4 text-sm leading-relaxed placeholder:text-ink-faint focus:outline-none disabled:opacity-70"
         />
       </div>
 
-      <span className="mt-1.5 text-[11px] text-white/60">{hint}</span>
+      <span className="mt-1.5 text-[11px] text-ink-faint">{hint}</span>
     </label>
   )
 }

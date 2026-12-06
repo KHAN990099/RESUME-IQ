@@ -10,6 +10,12 @@ export default {
           soft: '#ff7a33',
           deep: '#e04f00',
         },
+        // Dark text palette for readability on the light pastel background
+        ink: {
+          DEFAULT: '#241b3a', // headings & body copy
+          soft: '#4a3d63', // secondary copy
+          faint: '#6b5f80', // hints, counts, placeholders
+        },
       },
       fontFamily: {
         sans: ['Inter', 'Segoe UI', 'system-ui', 'sans-serif'],

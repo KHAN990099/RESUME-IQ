@@ -298,7 +298,7 @@ export default function App() {
                 >
                   <BrainCircuit className="h-8 w-8 text-brand" />
                 </motion.span>
-                <p className="text-lg font-semibold text-white">
+                <p className="text-lg font-semibold text-ink">
                   Analyzing with Gemini
                 </p>
                 <AnimatePresence mode="wait">
@@ -308,7 +308,7 @@ export default function App() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
                     transition={{ duration: 0.3 }}
-                    className="text-sm text-white/80"
+                    className="text-sm text-ink-soft"
                   >
                     {activeStep}
                   </motion.p>
@@ -342,7 +342,7 @@ export default function App() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.3 }}
-                className="glass glass-soft flex items-center justify-center gap-3 rounded-3xl border-dashed px-6 py-10 text-center text-sm text-white/75"
+                className="glass glass-soft flex items-center justify-center gap-3 rounded-3xl border-dashed px-6 py-10 text-center text-sm text-ink-soft"
               >
                 <ScanSearch className="h-5 w-5 flex-shrink-0 text-brand" />
                 Your analysis, cover letter and interview questions will appear

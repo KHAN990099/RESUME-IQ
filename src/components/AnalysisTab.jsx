@@ -51,7 +51,7 @@ export default function AnalysisTab({ analysis }) {
         className="glass glass-soft glass-highlight flex flex-col items-center gap-6 rounded-3xl p-6 sm:flex-row sm:justify-center sm:gap-12"
       >
         <MatchScore score={matchScore} />
-        <div className="hidden h-32 w-px bg-white/25 sm:block" />
+        <div className="hidden h-32 w-px bg-ink/15 sm:block" />
         <dl className="grid w-full grid-cols-2 gap-3 sm:w-auto sm:grid-cols-1 sm:gap-4">
           <StatChip label="Strengths" value={strengths.length} icon={ThumbsUp} />
           <StatChip
@@ -99,14 +99,14 @@ export default function AnalysisTab({ analysis }) {
                   className="glass-soft rounded-2xl p-3.5"
                 >
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-semibold text-orange-950">{skill}</span>
+                    <span className="font-semibold text-ink">{skill}</span>
                     <span className={`pill ${tag.className}`}>{tag.label}</span>
                   </div>
                   {resource ? (
-                    <p className="mt-2 flex items-start gap-2 text-xs text-orange-900">
+                    <p className="mt-2 flex items-start gap-2 text-xs text-ink-soft">
                       <BookOpen className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-brand" />
                       <span>
-                        <span className="font-semibold text-orange-950">
+                        <span className="font-semibold text-ink">
                           Learning resource:{' '}
                         </span>
                         {resource}
@@ -144,11 +144,14 @@ export default function AnalysisTab({ analysis }) {
 /* ---------------------------------------------------------------- */
 
 const TONE_RING = {
-  emerald: 'from-emerald-400/25 to-emerald-500/10',
-  red: 'from-red-400/25 to-red-500/10',
-  amber: 'from-amber-400/25 to-amber-500/10',
-  purple: 'from-purple-400/25 to-purple-500/10',
-  brand: 'from-orange-400/25 to-orange-500/10',
+  emerald: {
+    ring: 'from-emerald-400/40 to-emerald-500/20',
+    icon: 'text-emerald-800',
+  },
+  red: { ring: 'from-red-400/40 to-red-500/20', icon: 'text-red-800' },
+  amber: { ring: 'from-amber-400/40 to-amber-500/20', icon: 'text-amber-800' },
+  purple: { ring: 'from-purple-400/40 to-purple-500/20', icon: 'text-purple-800' },
+  brand: { ring: 'from-orange-400/40 to-orange-500/20', icon: 'text-orange-800' },
 }
 
 /**
@@ -156,6 +159,8 @@ const TONE_RING = {
  * when provided, otherwise renders `children` (used for missing skills).
  */
 function SectionShell({ icon: Icon, title, tone = 'brand', items, children, empty }) {
+  const styles = TONE_RING[tone] || TONE_RING.brand
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 16 }}
@@ -165,11 +170,11 @@ function SectionShell({ icon: Icon, title, tone = 'brand', items, children, empt
     >
       <div className="mb-4 flex items-center gap-2.5">
         <span
-          className={`flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br ${TONE_RING[tone]} border border-white/30`}
+          className={`flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br ${styles.ring} border border-white/50`}
         >
-          <Icon className="h-4 w-4 text-white" />
+          <Icon className={`h-4 w-4 ${styles.icon}`} />
         </span>
-        <h3 className="text-sm font-semibold text-orange-950 sm:text-base">{title}</h3>
+        <h3 className="text-sm font-semibold text-ink sm:text-base">{title}</h3>
       </div>
 
       {children ??
@@ -181,7 +186,7 @@ function SectionShell({ icon: Icon, title, tone = 'brand', items, children, empt
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.3, delay: index * 0.05 }}
-                className="flex items-start gap-2.5 text-sm leading-relaxed text-orange-950"
+                className="flex items-start gap-2.5 text-sm leading-relaxed text-ink"
               >
                 <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-brand" />
                 <span>{text}</span>
@@ -196,7 +201,7 @@ function SectionShell({ icon: Icon, title, tone = 'brand', items, children, empt
 }
 
 function EmptyRow({ text }) {
-  return <p className="text-sm italic text-orange-900">{text}</p>
+  return <p className="text-sm italic text-ink-soft">{text}</p>
 }
 
 function StatChip({ label, value, icon: Icon }) {
@@ -204,8 +209,8 @@ function StatChip({ label, value, icon: Icon }) {
     <div className="glass-soft flex items-center gap-3 rounded-2xl px-4 py-3">
       <Icon className="h-4 w-4 flex-shrink-0 text-brand" />
       <div>
-        <dt className="text-[11px] uppercase tracking-wide text-orange-900">{label}</dt>
-        <dd className="text-lg font-bold leading-tight text-orange-950">{value}</dd>
+        <dt className="text-[11px] uppercase tracking-wide text-ink-soft">{label}</dt>
+        <dd className="text-lg font-bold leading-tight text-ink">{value}</dd>
       </div>
     </div>
   )

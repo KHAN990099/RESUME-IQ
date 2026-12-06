@@ -46,7 +46,7 @@ export default function MatchScore({ score = 0, label = 'Job Match Score' }) {
             cy={size / 2}
             r={radius}
             fill="none"
-            stroke="rgba(255,255,255,0.25)"
+            stroke="rgba(36,27,58,0.16)"
             strokeWidth={strokeWidth}
           />
 
@@ -76,13 +76,13 @@ export default function MatchScore({ score = 0, label = 'Job Match Score' }) {
           >
             {value}%
           </motion.span>
-          <span className="mt-0.5 text-xs font-semibold uppercase tracking-wide text-orange-900">
+          <span className="mt-0.5 text-xs font-semibold uppercase tracking-wide text-ink-soft">
             {verdict}
           </span>
         </div>
       </div>
 
-      <div className="flex items-center gap-2 text-sm font-semibold text-orange-950">
+      <div className="flex items-center gap-2 text-sm font-semibold text-ink">
         <Target className="h-4 w-4 text-brand" />
         {label}
       </div>
