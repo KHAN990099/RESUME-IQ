@@ -16,25 +16,45 @@ import { SAMPLE_RESUME, SAMPLE_JOB_DESCRIPTION } from './data/sampleData.js'
 /* ------------------------------------------------------------------ */
 
 /** POST JSON and surface a readable error message on failure. */
-async function postJSON(url, body) {
+async function postJSON(url, body, retries = 2) {
   // In production, VITE_API_URL points to the Render backend.
   // In dev, it falls back to relative paths handled by the Vite proxy.
   const base = import.meta.env.VITE_API_URL || ''
-  const response = await fetch(`${base}${url}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  })
+  const fullUrl = `${base}${url}`
 
-  const data = await response.json().catch(() => null)
+  let lastError
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      const response = await fetch(fullUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      })
 
-  if (!response.ok) {
-    const message =
-      data?.error || data?.message || `Request failed with status ${response.status}.`
-    throw new Error(message)
+      const data = await response.json().catch(() => null)
+
+      if (!response.ok) {
+        const message =
+          data?.error || data?.message || `Request failed with status ${response.status}.`
+        throw new Error(message)
+      }
+
+      return data ?? {}
+    } catch (error) {
+      lastError = error
+      // Retry on network errors (Failed to fetch) — often a cold start on free tiers.
+      const isNetworkError =
+        error.message === 'Failed to fetch' ||
+        error.name === 'TypeError' ||
+        /network|fetch/i.test(error.message)
+      if (isNetworkError && attempt < retries) {
+        await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)))
+        continue
+      }
+      break
+    }
   }
-
-  return data ?? {}
+  throw lastError
 }
 
 /** Coerce an unknown value into a clean array of non-empty strings. */
@@ -194,7 +214,11 @@ export default function App() {
       setAnalysis(normalizeAnalysis(data))
       setHasResults(true)
     } catch (error) {
-      pushToast(error.message || 'Analysis failed. Please try again.')
+      const msg =
+        error.message === 'Failed to fetch'
+          ? 'Server is waking up (cold start) or unreachable. Please try again in a few seconds.'
+          : error.message || 'Analysis failed. Please try again.'
+      pushToast(msg)
     } finally {
       setLoading(false)
     }
