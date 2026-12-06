@@ -18,19 +18,32 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 /* Middleware                                                          */
 /* ------------------------------------------------------------------ */
 
-// CORS: allow the configured frontend origin(s). When CLIENT_ORIGIN is not
-// set we reflect the request origin, which keeps local dev friction-free.
-const allowedOrigins = process.env.CLIENT_ORIGIN
-  ? process.env.CLIENT_ORIGIN.split(',').map((origin) => origin.trim())
-  : true
-
+// CORS: open for hackathon demo (any origin). CLIENT_ORIGIN is ignored.
 app.use(
   cors({
-    origin: allowedOrigins,
+    origin: true, // reflect request origin (allows all)
     methods: ['GET', 'POST', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
     credentials: true,
+    optionsSuccessStatus: 204,
   }),
 )
+
+// Explicitly handle OPTIONS preflight so the browser always gets CORS headers.
+app.options('*', (_req, res) => {
+  res.setHeader('Access-Control-Allow-Origin', '*')
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization')
+  res.status(204).end()
+})
+
+// Belt-and-suspenders: ensure CORS headers are present on every response.
+app.use((_req, res, next) => {
+  res.header('Access-Control-Allow-Origin', '*')
+  res.header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+  res.header('Access-Control-Allow-Headers', 'Content-Type, Authorization')
+  next()
+})
 
 // Resumes and job descriptions can be long, so lift the default 100kb limit.
 app.use(express.json({ limit: '2mb' }))
