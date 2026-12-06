@@ -1,0 +1,220 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   ResumeIQ · Global Styles
+   Glassmorphism design system
+   ============================================================ */
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: #ffffff;
+    /* Soft pastel gradient: peach -> light purple -> soft pink */
+    background: linear-gradient(135deg, #fce3d2 0%, #e4c1f9 52%, #f8e1f4 100%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    overflow-x: hidden;
+  }
+
+  /* Subtle vignette so text stays readable on the light pastels */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      120% 120% at 50% 0%,
+      rgba(255, 255, 255, 0) 40%,
+      rgba(124, 58, 237, 0.12) 100%
+    );
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.15);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.45);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.7);
+    background-clip: content-box;
+  }
+
+  ::selection {
+    background: rgba(255, 94, 0, 0.35);
+    color: #ffffff;
+  }
+
+  textarea::placeholder,
+  input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+  }
+}
+
+@layer components {
+  /* ---- Core frosted-glass surface ---- */
+  .glass {
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px 0 rgba(76, 29, 149, 0.18);
+  }
+
+  /* Slightly stronger glass for primary panels */
+  .glass-strong {
+    background-color: rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(28px) saturate(170%);
+    -webkit-backdrop-filter: blur(28px) saturate(170%);
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    box-shadow: 0 20px 60px -15px rgba(76, 29, 149, 0.35);
+  }
+
+  /* A lighter, nested glass surface for cards inside a panel */
+  .glass-soft {
+    background-color: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 6px 20px -8px rgba(76, 29, 149, 0.25);
+  }
+
+  /* Big floating app shell card */
+  .glass-shell {
+    background-color: rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(28px) saturate(170%);
+    -webkit-backdrop-filter: blur(28px) saturate(170%);
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    box-shadow: 0 20px 60px -15px rgba(76, 29, 149, 0.35);
+    border-radius: 2rem;
+  }
+
+  /* Inner surface used by textareas / list items */
+  .glass-input {
+    background-color: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+  }
+  .glass-input:focus {
+    outline: none;
+    border-color: rgba(255, 94, 0, 0.7);
+    box-shadow: 0 0 0 3px rgba(255, 94, 0, 0.22);
+    background-color: rgba(255, 255, 255, 0.22);
+  }
+
+  /* Top highlight line that sells the "glass" look */
+  .glass-highlight {
+    position: relative;
+  }
+  .glass-highlight::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.8),
+      transparent
+    );
+    border-radius: 9999px;
+  }
+
+  /* Primary orange action button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5
+           font-semibold text-white transition-all duration-300;
+    background-image: linear-gradient(135deg, #ff7a33 0%, #ff5e00 100%);
+    box-shadow: 0 10px 40px -10px rgba(255, 94, 0, 0.55);
+  }
+  .btn-primary:hover:not(:disabled) {
+    filter: brightness(1.06);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 44px -10px rgba(255, 94, 0, 0.7);
+  }
+  .btn-primary:active:not(:disabled) {
+    transform: translateY(0);
+  }
+  .btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  /* Neutral glass button */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3
+           font-medium text-white transition-all duration-300;
+    background-color: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.28);
+    transform: translateY(-2px);
+  }
+  .btn-ghost:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  /* Priority + status pills */
+  .pill {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1
+           text-xs font-semibold leading-none;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+}
+
+@layer utilities {
+  /* Text that stays legible over the pastel background */
+  .text-readable {
+    text-shadow: 0 1px 12px rgba(76, 29, 149, 0.28);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Slow, gentle float used by the background spheres */
+  @keyframes float-slow {
+    0%,
+    100% {
+      transform: translateY(0) translateX(0) scale(1);
+    }
+    50% {
+      transform: translateY(-32px) translateX(18px) scale(1.06);
+    }
+  }
+  .animate-float-slow {
+    animation: float-slow 14s ease-in-out infinite;
+  }
+}
