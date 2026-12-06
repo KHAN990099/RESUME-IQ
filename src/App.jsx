@@ -17,7 +17,10 @@ import { SAMPLE_RESUME, SAMPLE_JOB_DESCRIPTION } from './data/sampleData.js'
 
 /** POST JSON and surface a readable error message on failure. */
 async function postJSON(url, body) {
-  const response = await fetch(url, {
+  // In production, VITE_API_URL points to the Render backend.
+  // In dev, it falls back to relative paths handled by the Vite proxy.
+  const base = import.meta.env.VITE_API_URL || ''
+  const response = await fetch(`${base}${url}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),

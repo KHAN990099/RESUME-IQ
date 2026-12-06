@@ -1,0 +1,18 @@
+# Render Blueprint — ResumeIQ (single service: Express API + built React frontend)
+# Deploy: https://render.com → New → Blueprint → select this repo
+
+services:
+  - type: web
+    name: resumeiq
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash
+      - key: NODE_VERSION
+        value: 20

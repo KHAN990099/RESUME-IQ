@@ -2,6 +2,9 @@ import 'dotenv/config'
 
 import express from 'express'
 import cors from 'cors'
+import path from 'path'
+import { fileURLToPath } from 'url'
+import fs from 'fs'
 
 import analyzeRouter from './routes/analyze.js'
 import coverLetterRouter from './routes/coverLetter.js'
@@ -9,6 +12,7 @@ import interviewRouter from './routes/interview.js'
 
 const app = express()
 const PORT = process.env.PORT || 5000
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 /* ------------------------------------------------------------------ */
 /* Middleware                                                          */
@@ -47,6 +51,20 @@ app.get('/api/health', (_req, res) => {
 app.use('/api/analyze', analyzeRouter)
 app.use('/api/cover-letter', coverLetterRouter)
 app.use('/api/interview-questions', interviewRouter)
+
+/* ------------------------------------------------------------------ */
+/* Static frontend (production)                                        */
+/* ------------------------------------------------------------------ */
+
+// In production, serve the built React app from /dist.
+const distDir = path.resolve(__dirname, '..', 'dist')
+if (fs.existsSync(distDir)) {
+  app.use(express.static(distDir))
+  // SPA fallback: any non-API, non-file route returns index.html
+  app.get(/^\/(?!api).*/, (_req, res) => {
+    res.sendFile(path.join(distDir, 'index.html'))
+  })
+}
 
 /* ------------------------------------------------------------------ */
 /* Error handling                                                      */
