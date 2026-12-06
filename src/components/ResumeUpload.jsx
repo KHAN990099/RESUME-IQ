@@ -64,7 +64,7 @@ export default function ResumeUpload({ onText, disabled = false }) {
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={disabled || status.type === 'loading'}
-          className="btn-ghost w-full text-xs sm:text-sm"
+          className="btn-primary w-full text-xs sm:text-sm"
         >
           {status.type === 'loading' ? (
             <>
@@ -73,7 +73,7 @@ export default function ResumeUpload({ onText, disabled = false }) {
             </>
           ) : (
             <>
-              <FileUp className="h-4 w-4 text-brand" />
+              <FileUp className="h-4 w-4" />
               Upload Resume (PDF / TXT)
             </>
           )}
